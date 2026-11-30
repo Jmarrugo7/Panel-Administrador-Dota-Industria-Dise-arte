@@ -1,0 +1,9 @@
+{
+  "name": "ferrelectricos-vama-landing-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npm --prefix admin install && npm --prefix admin run build",
+    "start": "npm --prefix admin start"
+  }
+}
