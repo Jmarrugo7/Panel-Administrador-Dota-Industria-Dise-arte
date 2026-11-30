@@ -59,9 +59,19 @@ app.use(express.urlencoded({ extended: true, limit: '20mb' }))
 const uploadsPath = path.resolve(__dirname, '../public/uploads')
 app.use('/uploads', express.static(uploadsPath))
 
-// Static assets from landing page (for default catalog images)
-const landingAssetsPath = path.resolve(__dirname, '../../ferrelectricos-vama/public/assets')
-app.use('/assets', express.static(landingAssetsPath))
+// Static assets (catalog images and 3D models)
+// 1. Serve from local folder if available (e.g. local development)
+const localAssetsPath = path.resolve(__dirname, '../../ferrelectricos-vama/public/assets')
+app.use('/assets', express.static(localAssetsPath))
+
+const adminAssetsPath = path.resolve(__dirname, '../public/assets')
+app.use('/assets', express.static(adminAssetsPath))
+
+// 2. In production on Render, redirect missing assets to Vercel CDN
+const LANDING_URL = (process.env.LANDING_URL || 'https://dotaindustrial-disenarte.vercel.app').replace(/\/+$/, '')
+app.use('/assets', (req, res) => {
+  res.redirect(302, `${LANDING_URL}/assets${req.url}`)
+})
 
 // API Routes
 app.use('/api/auth', authRoutes)
