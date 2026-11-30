@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-bg: #FAF7F0;
+  --color-cream-surface: #FFFFFF;
+  --color-cream-subtle: #F4EFE6;
+  --color-cream-border: #E8E2D5;
+  --color-cream-text: #1E232A;
+  --color-cream-muted: #64748B;
+  
+  --color-card-yellow-bg: #FEF9C3;
+  --color-card-yellow-border: #FACC15;
+  --color-card-yellow-text: #854D0E;
+  
+  --color-card-red-bg: #FEE2E2;
+  --color-card-red-border: #F87171;
+  --color-card-red-text: #991B1B;
+  
+  --color-card-green-bg: #DCFCE7;
+  --color-card-green-border: #4ADE80;
+  --color-card-green-text: #166534;
+}
+
+body {
+  background-color: #FAF7F0;
+  color: #1E232A;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for cream theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D0C0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BFB4A0;
+}

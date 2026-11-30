@@ -1,0 +1,37 @@
+services:
+  # 1. Backend API + Panel Administrativo (/admin)
+  - type: web
+    name: vama-admin-api
+    env: node
+    plan: free
+    rootDir: admin
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: '*'
+
+  # 2. Landing Page Pública (Vite React SPA)
+  - type: web
+    name: ferrelectricos-vama-landing
+    env: static
+    rootDir: ferrelectricos-vama
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
