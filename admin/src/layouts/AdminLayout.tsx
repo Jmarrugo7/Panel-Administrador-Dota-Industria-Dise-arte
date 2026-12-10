@@ -22,6 +22,14 @@ import { useToast } from '../components/ui/Toast'
 import { useAdminBrand } from '../contexts/BrandContext'
 import { BrandToggle } from '../components/ui/BrandToggle'
 
+const DEFAULT_PUBLIC_URL =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5173'
+    : 'https://dotaindustrial-disenarte.vercel.app/'
+
+const PUBLIC_SITE_URL = (import.meta.env.VITE_LANDING_URL || DEFAULT_PUBLIC_URL).trim()
+
 export const AdminLayout: React.FC = () => {
   const { user, logout } = useAuth()
   const { brand, isDisenarte } = useAdminBrand()
@@ -165,7 +173,7 @@ export const AdminLayout: React.FC = () => {
           }`}
         >
           <a
-            href="http://localhost:5173"
+            href={PUBLIC_SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-xs ${
@@ -309,6 +317,22 @@ export const AdminLayout: React.FC = () => {
               isDisenarte ? 'border-[#3B1C6E]' : 'border-[#22272F]'
             }`}
           >
+            <a
+              href={PUBLIC_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold border transition-colors ${
+                isDisenarte
+                  ? 'text-white bg-[#380E64] border-[#50158E] hover:border-[#FACC15] hover:text-[#FACC15]'
+                  : 'text-white bg-[#1A1D24] border-[#2A303C] hover:border-[#FACC15] hover:text-[#FACC15]'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#FACC15]" />
+                Ver Página Web Pública
+              </span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
             <button
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-rose-500/10 text-rose-500 font-semibold text-sm border border-rose-500/20"
